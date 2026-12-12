@@ -1,0 +1,8 @@
+# Build-Ausgaben (werden mit build.bat bzw. cargo build --release neu erzeugt)
+/target/
+/dist/
+
+# Lokale Daten und Logs
+*.log
+*.json.tmp
+*.json.defekt-*

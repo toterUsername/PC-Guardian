@@ -1,0 +1,77 @@
+[package]
+name = "pc-guardian"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "PC Guardian - Honeyfile-basierter Infostealer-Schutz fuer Windows 11"
+license = "MIT"
+publish = false
+build = "build.rs"
+
+[[bin]]
+name = "PCGuardian"
+path = "src/main.rs"
+# Die Binary traegt ein requireAdministrator-Manifest; getestet wird die Library.
+test = false
+bench = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+bip39 = "3"
+
+# WinRT nur fuer die native Toast-Benachrichtigung.
+[dependencies.windows]
+version = "0.101"
+features = ["Foundation", "Data_Xml_Dom", "UI_Notifications"]
+
+# Alles andere: rohe Win32-/NT-Bindings ohne Overhead.
+[dependencies.windows-sys]
+version = "0.101"
+features = [
+    "Wdk_Storage_FileSystem",
+    "Wdk_System_Threading",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Etw",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+debug = false
+incremental = false
+
+[profile.dev]
+panic = "abort"
